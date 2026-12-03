@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7967ff">
+    <meta name="description" content="TaskFlow - Smart To-Do List Application">
+
+    <title>TaskFlow - Smart To-Do List</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">✓</span>
+            <h2>TaskFlow</h2>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">MENU</p>
+
+            <button class="nav-item active" data-filter="all">
+                <span>▦</span> All Tasks
+            </button>
+
+            <button class="nav-item" data-filter="active">
+                <span>◷</span> Pending
+            </button>
+
+            <button class="nav-item" data-filter="completed">
+                <span>✓</span> Completed
+            </button>
+
+            <p class="menu-heading category-heading">CATEGORIES</p>
+
+            <button class="nav-item" data-category="Personal">
+                <span class="category-dot purple"></span>
+                Personal
+            </button>
+
+            <button class="nav-item" data-category="Work">
+                <span class="category-dot blue"></span>
+                Work
+            </button>
+
+            <button class="nav-item" data-category="Study">
+                <span class="category-dot pink"></span>
+                Study
+            </button>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <p>Stay focused. Stay productive.</p>
+            <span>Made with ♥</span>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="welcome-text">YOUR WORKSPACE</p>
+                <h1>My Tasks <span>✦</span></h1>
+            </div>
+
+            <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">
+                ☀
+            </button>
+
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon total-icon">▦</div>
+                <p>Total Tasks</p>
+                <h2 id="totalTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon pending-icon">◷</div>
+                <p>Pending</p>
+                <h2 id="pendingTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon completed-icon">✓</div>
+                <p>Completed</p>
+                <h2 id="completedTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon progress-icon">↗</div>
+                <p>Completion Rate</p>
+                <h2 id="progressPercent">0%</h2>
+            </div>
+
+        </section>
+
+        <!-- Progress -->
+        <section class="progress-section">
+
+            <div class="progress-info">
+
+                <div>
+                    <h3>Daily Progress</h3>
+                    <p>Keep moving towards your goals!</p>
+                </div>
+
+                <span id="progressLabel">0% Completed</span>
+
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+
+        </section>
+
+        <!-- Add Task -->
+        <section class="task-input-section">
+
+            <div class="section-title">
+                <h2>Create a Task</h2>
+                <p>What's on your mind today?</p>
+            </div>
+
+            <form id="taskForm">
+
+                <div class="input-group">
+
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Enter your task..."
+                        maxlength="120"
+                        required
+                    >
+
+                    <select id="categoryInput">
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="Study">Study</option>
+                    </select>
+
+                    <select id="priorityInput">
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium" selected>Medium Priority</option>
+                        <option value="High">High Priority</option>
+                    </select>
+
+                    <input type="date" id="dateInput" aria-label="Due date">
+
+                    <button type="submit" id="submitBtn">
+                        + Add Task
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Task Overview -->
+        <section class="tasks-section">
+
+            <div class="task-header">
+
+                <div>
+                    <h2>Task Overview</h2>
+                    <p id="taskCount">0 tasks available</p>
+                </div>
+
+                <div class="task-controls">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="⌕ Search tasks..."
+                        aria-label="Search tasks"
+                    >
+
+                    <select id="sortSelect" aria-label="Sort tasks">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="priority">Priority</option>
+                        <option value="date">Due Date</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="filter-tabs">
+
+                <button class="filter-btn active" data-filter="all">
+                    All
+                </button>
+
+                <button class="filter-btn" data-filter="active">
+                    Pending
+                </button>
+
+                <button class="filter-btn" data-filter="completed">
+                    Completed
+                </button>
+
+            </div>
+
+            <div id="allTask" class="task-list">
+
+                <div class="empty-state">
+                    <div class="empty-icon">✦</div>
+                    <h3>No tasks yet!</h3>
+                    <p>Add your first task and start being productive.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 TaskFlow. Organize your day, achieve your goals.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- Edit Modal -->
+<div id="editModal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <h2 id="editModalTitle">Edit Task</h2>
+
+        <form id="editForm">
+
+            <input
+                type="text"
+                id="editTaskInput"
+                maxlength="120"
+                placeholder="Enter task name"
+                required
+            >
+
+            <select id="editCategoryInput">
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Study">Study</option>
+            </select>
+
+            <select id="editPriorityInput">
+                <option value="Low">Low Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="High">High Priority</option>
+            </select>
+
+            <input type="date" id="editDateInput" aria-label="Edit due date">
+
+            <div class="modal-actions">
+
+                <button type="button" id="cancelEdit">
+                    Cancel
+                </button>
+
+                <button type="submit">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
